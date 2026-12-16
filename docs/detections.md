@@ -49,6 +49,18 @@ At first I was confused that the Threat Hunting overview showed **13 low** and *
 
 ![Overview with the low-level filter applied](../screenshots/16-threat-hunting-low-filter.png)
 
+## Full picture with no filters
+
+With the filter removed, the dashboard for the last 24 hours showed **29 Windows events** from win-target: **9 medium, 13 low and 7 informational**, with nothing high or critical.
+
+![Overview with no filters](../screenshots/17-threat-hunting-all-findings.png)
+
+The top rules now also included:
+- **Successful user authentication - labuser** (2) and **Administrator privileges assigned at logon - labuser** (2). These are my real logins, including the one right after the wrong passwords. In a real brute-force investigation, a success right after a run of failures is exactly the thing to look for. Here I know it was me.
+- **User logged out - labuser** (3), from signing out for the brute-force test.
+
+The MITRE ATT&CK panel added **Account Access Removal** to the list (with Valid Accounts, Brute Force, Account Manipulation, Create Account and Disable or Modify Tools). I believe that one comes from deleting the backdoor account during cleanup, but I haven't opened the event to confirm it.
+
 ## Cleanup
 
 Right after the test I deleted the account in the same PowerShell Direct session:

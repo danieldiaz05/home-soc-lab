@@ -71,7 +71,9 @@ Wazuh picked up both tests from the Windows event logs:
 - "New user account created" and "User account backdoor modified", plus medium-level findings for the user being added to a group and the account changes
 - The MITRE ATT&CK panel showed Brute Force, Valid Accounts, Account Manipulation and Create Account, among others
 
-![Threat Hunting overview](screenshots/12-threat-hunting-overview.png)
+With no filters applied, the dashboard showed 29 events from win-target over 24 hours: 9 medium, 13 low and 7 informational.
+
+![Threat Hunting overview, all findings](screenshots/17-threat-hunting-all-findings.png)
 
 Full write-up, including how I triaged them: [docs/detections.md](docs/detections.md).
 
