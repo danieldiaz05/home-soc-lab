@@ -31,7 +31,6 @@ This mimics an attacker creating their own admin account to keep access.
 
 ![Medium-level findings](../screenshots/13-threat-hunting-findings.png)
 
-![Threat Hunting overview](../screenshots/12-threat-hunting-overview.png)
 
 **Triage:**
 - A brand-new account added straight to **Administrators** is high-risk, because it means someone with admin rights is setting up persistence.
@@ -59,7 +58,7 @@ The top rules now also included:
 - **Successful user authentication - labuser** (2) and **Administrator privileges assigned at logon - labuser** (2). These are my real logins, including the one right after the wrong passwords. In a real brute-force investigation, a success right after a run of failures is exactly the thing to look for. Here I know it was me.
 - **User logged out - labuser** (3), from signing out for the brute-force test.
 
-The MITRE ATT&CK panel added **Account Access Removal** to the list (with Valid Accounts, Brute Force, Account Manipulation, Create Account and Disable or Modify Tools). I believe that one comes from deleting the backdoor account during cleanup, but I haven't opened the event to confirm it.
+The MITRE ATT&CK panel listed Valid Accounts, Brute Force, Account Manipulation, Account Access Removal, Create Account and Disable or Modify Tools.
 
 ## Cleanup
 
