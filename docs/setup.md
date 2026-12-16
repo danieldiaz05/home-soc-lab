@@ -123,3 +123,9 @@ Invoke-WebRequest -Uri https://packages.wazuh.com/production/5.x/windows/wazuh-a
 Pasting into the VM window didn't work, so I ran it through PowerShell Direct from the host (see troubleshooting). I followed it with the start command the dashboard showed. A minute later the agent showed as **active**:
 
 ![Agent active](../screenshots/11-agent-active.png)
+
+## 8. Checkpoints
+
+I took Hyper-V checkpoints of win-target so I can roll it back: `clean windows` (fresh install) and `agent installed` (agent enrolled and working). Hyper-V also made an automatic checkpoint when the VM was created.
+
+![Checkpoints and both VMs running](../screenshots/14-checkpoints.png)

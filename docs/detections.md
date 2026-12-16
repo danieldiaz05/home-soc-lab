@@ -45,12 +45,17 @@ This was a useful lesson: real logs mix admin activity with attacker activity. B
 
 ## A note on severity numbers
 
-The Threat Hunting overview counted **13 low-level** findings and **0 medium**, while my filtered Findings view showed **5 medium** hits. I think the two views were covering different time ranges or refresh points, but I didn't confirm it.
+At first I was confused that the Threat Hunting overview showed **13 low** and **0 medium**, while the Findings tab showed **5 medium** hits. The reason was a filter: the overview still had `wazuh.rule.level: low` applied, so every card except Low counted nothing. Lesson learned: check the active filters before trusting a number on a dashboard.
+
+![Overview with the low-level filter applied](../screenshots/16-threat-hunting-low-filter.png)
 
 ## Cleanup
 
-Remove the test account afterwards:
+Right after the test I deleted the account in the same PowerShell Direct session:
 
 ```
 net user backdoor /delete
+exit
 ```
+
+![The backdoor test commands and cleanup](../screenshots/15-backdoor-commands.png)
